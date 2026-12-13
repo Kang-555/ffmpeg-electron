@@ -1,6 +1,7 @@
 * {
   box-sizing: border-box;
 }
+
 html,
 body {
   height: 100%;
@@ -40,9 +41,11 @@ body {
 .left {
   flex: 1;
 }
+
 .center {
   flex: 2;
 }
+
 .right {
   flex: 1;
 }
@@ -151,6 +154,23 @@ button:disabled {
   min-height: 150px;
 }
 
+.log-group .log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.log-group .log-head h3 {
+  margin: 0;
+}
+
+.log-group .log-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
 .log {
   flex: 1;
   overflow: auto;
@@ -189,4 +209,190 @@ button:disabled {
   color: #909399;
   font-size: 11px;
   margin: 4px 0 0;
+}
+
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 160px;
+  overflow: auto;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  padding: 6px;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.file-item .idx {
+  color: #909399;
+  min-width: 16px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.file-item .path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Consolas', 'Microsoft YaHei', monospace;
+}
+
+button.mini {
+  padding: 2px 7px;
+  font-size: 11px;
+}
+
+button.danger {
+  background: #f56c6c;
+  border-color: #f56c6c;
+}
+
+button.danger:hover {
+  background: #f78989;
+}
+
+button.danger:disabled {
+  background: #fab6b6;
+  border-color: #fab6b6;
+}
+
+/* ---- 功能按钮：选中高亮 + 多文件标记 ---- */
+
+.feature-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+}
+
+.feature-list button.active {
+  background: #3a8ee6;
+  border-color: #3a8ee6;
+  box-shadow: inset 0 0 0 1px #fff;
+}
+
+/* 多文件功能用描边样式，和单文件功能在视觉上分开 */
+.feature-list button.multi {
+  background: #fff;
+  color: #409eff;
+  border-style: dashed;
+}
+
+.feature-list button.multi.active {
+  background: #ecf5ff;
+  color: #3a8ee6;
+  border-style: solid;
+}
+
+.feature-list .tag {
+  flex-shrink: 0;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #e1f0ff;
+  color: #409eff;
+}
+
+.feature-list button.multi.active .tag {
+  background: #409eff;
+  color: #fff;
+}
+
+/* ---- 输入列表：单项自适应，路径过长省略 ---- */
+
+.input-list,
+.output-settings,
+.task-runner,
+.result-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+
+.input-list .file-list {
+  /* 输入多时用固定上限 + 滚动，把左栏高度留给功能按钮 */
+  max-height: 220px;
+}
+
+/* 列表项可点击选中，当前高亮项就是单文件功能的处理目标 */
+.file-item.selectable {
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 2px 3px;
+}
+
+.file-item.selectable:hover {
+  background: #f4f8ff;
+}
+
+.file-item.selectable.active {
+  background: #ecf5ff;
+  outline: 1px solid #b3d8ff;
+}
+
+.file-item.selectable.active .idx,
+.file-item.selectable.active .path {
+  color: #409eff;
+  font-weight: 600;
+}
+
+.file-item .path {
+  /* 只显示文件名后仍需兜底：长文件名同样截断 */
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-runner {
+  flex: 1;
+  min-height: 0;
+}
+
+.result-panel {
+  flex: 1;
+  min-height: 0;
+}
+
+.result-panel .results {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---- 右栏：上半输出设置固定高度，下半结果列表吃掉剩余空间 ---- */
+
+/* 右栏那两个 group：上面（输出设置）按内容高度，下面（结果）撑满 */
+.right>.group:not(.grow) {
+  flex-shrink: 0;
+}
+
+.right>.group.grow {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 右侧比左侧窄，输出路径与文件名框允许换行，避免输入框被挤到只剩几个字符 */
+.output-settings .row {
+  flex-wrap: wrap;
+}
+
+.output-settings .row input {
+  /* 输入框至少占满一行，按钮不够放时自动落到下一行 */
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.output-settings .row button {
+  flex: 0 0 auto;
 }
